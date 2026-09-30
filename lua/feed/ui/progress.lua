@@ -39,7 +39,8 @@ function M:update(msg)
    self.count = self.count + 1
 
    self.progress.status = "running"
-   self.progress.percent = math.floor(self.count / self.total * 100)
+   -- self.progress.percent = math.floor(self.count / self.total * 100)
+   self.progress.percent = (self.total > 0) and math.min(100, math.max(0, math.floor(self.count / self.total * 100))) or 0
 
    vim.schedule(function()
       self.progress.id = vim.api.nvim_echo({ { msg } }, true, self.progress)
